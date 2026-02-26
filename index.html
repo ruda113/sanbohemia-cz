@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAN Bohemia s.r.o. — Shrnovací dveře a stěny</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0f0f0f;
+    --ink: #1a1a1a;
+    --mid: #6b6b6b;
+    --border: #e8e8e8;
+    --bg: #fafafa;
+    --white: #ffffff;
+    --accent: #c8a96e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 72px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--black);
+  }
+
+  .nav-logo em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--mid);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: color .2s;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  .nav-right {
+    display: flex; align-items: center; gap: 24px;
+  }
+
+  .lang-flags { display: flex; gap: 6px; }
+  .lang-flags span { font-size: 16px; opacity: 0.5; cursor: pointer; transition: opacity .2s; }
+  .lang-flags span:hover, .lang-flags span.active { opacity: 1; }
+
+  .btn-nav {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    background: var(--black);
+    padding: 10px 24px;
+    border-radius: 100px;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: background .2s;
+  }
+  .btn-nav:hover { background: #333; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 72px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px;
+    border-right: 1px solid var(--border);
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 40px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 5vw, 76px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    color: var(--black);
+    margin-bottom: 28px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--mid);
+    line-height: 1.8;
+    max-width: 400px;
+    font-weight: 300;
+    margin-bottom: 52px;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--black);
+    color: var(--white);
+    padding: 15px 32px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    transition: all .25s;
+    border: 1.5px solid var(--black);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--black);
+  }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent;
+    color: var(--black);
+    padding: 15px 32px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    border: 1.5px solid var(--border);
+    transition: all .25s;
+  }
+
+  .btn-outline:hover { border-color: var(--black); }
+
+  .hero-stats {
+    display: flex; gap: 48px;
+    margin-top: 72px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .stat-l {
+    font-size: 12px;
+    color: var(--mid);
+    margin-top: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-right {
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+    background: var(--bg);
+  }
+
+  .hero-img-main {
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: #f0ede8;
+  }
+
+  .hero-img-main::after {
+    content: 'Shrnovací dveře';
+    position: absolute;
+    bottom: 24px; right: 24px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.3);
+  }
+
+  .hero-img-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-img-small {
+    display: flex; align-items: center; justify-content: center;
+    background: #eae7e1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-small:first-child {
+    border-right: 1px solid var(--border);
+    background: #ede9e3;
+  }
+
+  .hero-img-small::after {
+    position: absolute; bottom: 16px; right: 16px;
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,0,0,0.25);
+  }
+
+  .hero-img-small:first-child::after { content: 'Shrnovací stěny'; }
+  .hero-img-small:last-child::after { content: 'Výstavnictví'; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 18px 0;
+    background: var(--white);
+  }
+
+  .marquee-inner {
+    display: inline-flex;
+    animation: marquee 22s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    padding: 0 36px;
+  }
+
+  .marquee-sep { color: var(--accent); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 120px 60px;
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .section-h {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.8;
+    max-width: 500px;
+    font-weight: 300;
+  }
+
+  /* ── PRODUCTS ── */
+  .prod-section {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 60px;
+  }
+
+  .prod-card {
+    padding: 48px 40px;
+    border-right: 1px solid var(--border);
+    transition: background .25s;
+    cursor: pointer;
+    background: var(--white);
+    position: relative;
+  }
+
+  .prod-card:last-child { border-right: none; }
+
+  .prod-card:hover { background: var(--black); }
+
+  .prod-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 10px;
+    transition: color .25s;
+  }
+
+  .prod-num::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: var(--border);
+    transition: background .25s;
+  }
+
+  .prod-card:hover .prod-num::after { background: rgba(255,255,255,0.1); }
+
+  .prod-illustration {
+    margin-bottom: 32px;
+    height: 80px;
+    display: flex; align-items: center;
+  }
+
+  .prod-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 12px;
+    line-height: 1.2;
+    transition: color .25s;
+  }
+
+  .prod-card:hover .prod-title { color: var(--white); }
+
+  .prod-desc {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+    font-weight: 300;
+    transition: color .25s;
+  }
+
+  .prod-card:hover .prod-desc { color: rgba(255,255,255,0.5); }
+
+  .prod-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 32px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    transition: color .25s;
+  }
+
+  .prod-link svg { transition: transform .25s; }
+  .prod-link:hover svg, .prod-card:hover .prod-link svg { transform: translateX(4px); }
+  .prod-card:hover .prod-link { color: var(--white); }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: start;
+  }
+
+  .about-visual {
+    position: sticky;
+    top: 100px;
+  }
+
+  .about-box {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .about-box-top {
+    padding: 48px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .about-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 96px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1;
+    opacity: 0.06;
+  }
+
+  .about-since {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: -20px;
+    margin-bottom: 12px;
+  }
+
+  .about-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.3;
+  }
+
+  .about-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-stat {
+    padding: 28px 32px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-stat:nth-child(2), .about-stat:nth-child(4) { border-right: none; }
+  .about-stat:nth-child(3), .about-stat:nth-child(4) { border-bottom: none; }
+
+  .about-stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .about-stat-l {
+    font-size: 12px;
+    color: var(--mid);
+    margin-top: 4px;
+  }
+
+  .features {
+    display: flex; flex-direction: column; gap: 0;
+    margin-top: 52px;
+  }
+
+  .feat {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 24px; align-items: flex-start;
+  }
+
+  .feat:first-child { border-top: 1px solid var(--border); }
+
+  .feat-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--accent);
+    flex-shrink: 0;
+    padding-top: 3px;
+    width: 28px;
+  }
+
+  .feat-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+
+  .feat-text {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── PROCESS ── */
+  .process-bg {
+    background: var(--black);
+    padding: 120px 0;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 60px;
+  }
+
+  .step {
+    padding: 48px 36px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    transition: background .25s;
+  }
+
+  .step:last-child { border-right: none; }
+  .step:hover { background: rgba(255,255,255,0.03); }
+
+  .step-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .step-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── CONTACT ── */
+  .contact-outer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  .contact-left {
+    padding: 100px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .contact-details {
+    display: flex; flex-direction: column; gap: 32px;
+    margin-top: 52px;
+  }
+
+  .cd-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+
+  .cd-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0; margin-top: 6px;
+  }
+
+  .cd-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 4px;
+  }
+
+  .cd-value {
+    font-size: 15px;
+    color: var(--black);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .contact-right {
+    padding: 100px 60px;
+    background: var(--bg);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 40px;
+    line-height: 1.2;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .fg { margin-bottom: 20px; }
+
+  .fg label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+  }
+
+  .fg input, .fg textarea, .fg select {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--black);
+    outline: none;
+    transition: border-color .2s;
+    appearance: none;
+  }
+
+  .fg input:focus, .fg textarea:focus, .fg select:focus {
+    border-color: var(--black);
+  }
+
+  .fg textarea { height: 100px; resize: none; }
+
+  .submit-btn {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--black);
+    color: var(--white);
+    padding: 18px 28px;
+    border-radius: 100px;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background .2s;
+    margin-top: 8px;
+  }
+
+  .submit-btn:hover { background: #333; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .footer-logo em { font-style: normal; color: var(--accent); }
+
+  .footer-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 13px; color: var(--mid); text-decoration: none; transition: color .2s;
+  }
+
+  .footer-links a:hover { color: var(--black); }
+
+  .footer-copy {
+    font-size: 12px; color: #bbb;
+  }
+
+  .demo-tag {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--white); }
+  ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SAN <em>Bohemia</em> <span style="font-family:'DM Sans',sans-serif; font-weight:300; font-size:14px; color:#aaa">s.r.o.</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Produkty</a></li>
+    <li><a href="#">Výstavnictví</a></li>
+    <li><a href="#">Reference</a></li>
+    <li><a href="#">O nás</a></li>
+    <li><a href="#">Kontakt</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-flags">
+      <span class="active">🇨🇿</span>
+      <span>🇬🇧</span>
+      <span>🇩🇪</span>
+      <span>🇵🇱</span>
+    </div>
+    <a href="#" class="btn-nav">Poptávka zdarma</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Tradiční výrobce · Police nad Metují</div>
+    <h1>Shrnovací<br>dveře &amp; <em>stěny</em><br>na míru</h1>
+    <p class="hero-desc">Profesionální výroba shrnovacích dveří, stěn a výstavních systémů. Individuální řešení pro domácnosti, kanceláře i výstaviště — od roku 1993.</p>
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary">
+        Nezávazná poptávka
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#" class="btn-outline">Prohlédnout produkty</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">30+</div><div class="stat-l">let na trhu</div></div>
+      <div><div class="stat-n">500+</div><div class="stat-l">realizací</div></div>
+      <div><div class="stat-n">4×</div><div class="stat-l">jazykové verze</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-main">
+      <svg viewBox="0 0 340 440" fill="none" style="width:220px; opacity:0.1">
+        <rect x="20" y="20" width="130" height="400" rx="6" stroke="#1a1a1a" stroke-width="2.5"/>
+        <rect x="190" y="20" width="130" height="400" rx="6" stroke="#1a1a1a" stroke-width="2.5"/>
+        <line x1="85" y1="20" x2="85" y2="420" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="8 6"/>
+        <line x1="255" y1="20" x2="255" y2="420" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="8 6"/>
+        <circle cx="168" cy="218" r="10" fill="#c8a96e"/>
+        <circle cx="172" cy="218" r="10" fill="#c8a96e"/>
+      </svg>
+    </div>
+    <div class="hero-img-row">
+      <div class="hero-img-small">
+        <svg viewBox="0 0 240 120" fill="none" style="width:130px; opacity:0.1">
+          <rect x="5" y="10" width="45" height="100" rx="3" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="65" y="10" width="45" height="100" rx="3" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="125" y="10" width="45" height="100" rx="3" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="185" y="10" width="45" height="100" rx="3" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="0" y1="6" x2="240" y2="6" stroke="#c8a96e" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="hero-img-small">
+        <svg viewBox="0 0 200 120" fill="none" style="width:110px; opacity:0.1">
+          <rect x="10" y="10" width="180" height="100" rx="3" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="10" y1="36" x2="190" y2="36" stroke="#1a1a1a" stroke-width="1.5"/>
+          <rect x="24" y="48" width="38" height="52" rx="2" stroke="#1a1a1a" stroke-width="1.5"/>
+          <rect x="80" y="48" width="38" height="52" rx="2" stroke="#1a1a1a" stroke-width="1.5"/>
+          <rect x="136" y="48" width="38" height="52" rx="2" stroke="#1a1a1a" stroke-width="1.5"/>
+          <circle cx="100" cy="23" r="6" fill="#c8a96e" opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">Shrnovací dveře</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Shrnovací stěny</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Výstavní systémy</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Čalounění dveří</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Mobilní stěny</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Výroba na míru</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Česká výroba</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Shrnovací dveře</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Shrnovací stěny</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Výstavní systémy</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Čalounění dveří</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Mobilní stěny</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Výroba na míru</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Česká výroba</span><span class="marquee-item marquee-sep">—</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="prod-section">
+  <div class="section">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px">
+      <div>
+        <div class="eyebrow">Naše produkty</div>
+        <div class="section-h">Co vyrábíme</div>
+      </div>
+      <a href="#" class="btn-outline" style="white-space:nowrap">Celý sortiment →</a>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <div class="prod-num">01</div>
+        <div class="prod-illustration">
+          <svg viewBox="0 0 120 80" fill="none" style="height:60px; opacity:0.6">
+            <rect x="5" y="5" width="48" height="70" rx="3" stroke="#1a1a1a" stroke-width="2"/>
+            <rect x="67" y="5" width="48" height="70" rx="3" stroke="#1a1a1a" stroke-width="2"/>
+            <line x1="29" y1="5" x2="29" y2="75" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="5 4" opacity="0.4"/>
+            <line x1="91" y1="5" x2="91" y2="75" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="5 4" opacity="0.4"/>
+            <circle cx="58" cy="38" r="6" fill="#c8a96e"/>
+            <circle cx="62" cy="38" r="6" fill="#c8a96e"/>
+          </svg>
+        </div>
+        <div class="prod-title">Shrnovací<br>dveře</div>
+        <div class="prod-desc">Klasické i čalouněné varianty. Výroba na míru pro byty, kanceláře i průmyslové prostory.</div>
+        <a href="#" class="prod-link">Více informací <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="prod-card">
+        <div class="prod-num">02</div>
+        <div class="prod-illustration">
+          <svg viewBox="0 0 140 80" fill="none" style="height:60px; opacity:0.6">
+            <rect x="5" y="8" width="24" height="64" rx="2" stroke="#1a1a1a" stroke-width="2"/>
+            <rect x="38" y="8" width="24" height="64" rx="2" stroke="#1a1a1a" stroke-width="2"/>
+            <rect x="71" y="8" width="24" height="64" rx="2" stroke="#1a1a1a" stroke-width="2"/>
+            <rect x="104" y="8" width="24" height="64" rx="2" stroke="#1a1a1a" stroke-width="2"/>
+            <line x1="0" y1="4" x2="140" y2="4" stroke="#c8a96e" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="prod-title">Shrnovací<br>stěny</div>
+        <div class="prod-desc">Flexibilní prostorové dělení pro velké plochy. Ideální pro hotely a konferenční sály.</div>
+        <a href="#" class="prod-link">Více informací <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="prod-card">
+        <div class="prod-num">03</div>
+        <div class="prod-illustration">
+          <svg viewBox="0 0 140 80" fill="none" style="height:60px; opacity:0.6">
+            <rect x="5" y="8" width="130" height="64" rx="3" stroke="#1a1a1a" stroke-width="2"/>
+            <line x1="5" y1="28" x2="135" y2="28" stroke="#1a1a1a" stroke-width="1.5"/>
+            <rect x="16" y="36" width="28" height="28" rx="1.5" stroke="#1a1a1a" stroke-width="1.5"/>
+            <rect x="56" y="36" width="28" height="28" rx="1.5" stroke="#1a1a1a" stroke-width="1.5"/>
+            <rect x="96" y="36" width="28" height="28" rx="1.5" stroke="#1a1a1a" stroke-width="1.5"/>
+            <circle cx="70" cy="18" r="5" fill="#c8a96e" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="prod-title">Výstavní<br>systémy</div>
+        <div class="prod-desc">Modulární výstavní stěny a dveře pro veletrhy. Lehká montáž, opakované použití.</div>
+        <a href="#" class="prod-link">Více informací <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <div class="section">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-box">
+          <div class="about-box-top">
+            <div class="about-year">1993</div>
+            <div class="about-since">Rok založení</div>
+            <div class="about-tagline">Třicet let tradice<br>a poctivého řemesla</div>
+          </div>
+          <div class="about-stats-grid">
+            <div class="about-stat"><div class="about-stat-n">500+</div><div class="about-stat-l">Projektů</div></div>
+            <div class="about-stat"><div class="about-stat-n">4</div><div class="about-stat-l">Jazyky</div></div>
+            <div class="about-stat"><div class="about-stat-n">CZ</div><div class="about-stat-l">Vlastní výroba</div></div>
+            <div class="about-stat"><div class="about-stat-n">EU</div><div class="about-stat-l">Export</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">O nás</div>
+        <div class="section-h">Proč si nás zákazníci vybírají</div>
+        <p class="section-sub">SAN Bohemia s.r.o. je tradiční česká firma z Police nad Metují. Každý produkt vyrábíme přímo v naší dílně — bez zprostředkovatelů.</p>
+        <div class="features">
+          <div class="feat"><div class="feat-num">01</div><div><div class="feat-title">Vlastní výroba v České republice</div><div class="feat-text">Přímá kontrola kvality od materiálu po finální produkt v naší dílně.</div></div></div>
+          <div class="feat"><div class="feat-num">02</div><div><div class="feat-title">Výroba přesně na míru</div><div class="feat-text">Navrhujeme řešení přesně podle vašich rozměrů, materiálů a požadavků.</div></div></div>
+          <div class="feat"><div class="feat-num">03</div><div><div class="feat-title">Export do celé Evropy</div><div class="feat-text">Dodáváme do ČR, Německa, Polska a dalších zemí EU.</div></div></div>
+          <div class="feat"><div class="feat-num">04</div><div><div class="feat-title">Kompletní servis a montáž</div><div class="feat-text">Od konzultace přes výrobu až po odbornou instalaci.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<div class="process-bg">
+  <div class="section" style="padding-bottom:0">
+    <div class="eyebrow">Jak to funguje</div>
+    <div class="section-h" style="color:var(--white)">Od poptávky<br>k hotovému produktu</div>
+  </div>
+  <div style="max-width:1360px; margin:0 auto; padding:60px 60px 120px">
+    <div class="steps">
+      <div class="step"><div class="step-n">01</div><div class="step-title">Konzultace</div><div class="step-text">Zavolejte nebo napište. Probereme váš záměr a požadavky — zcela zdarma.</div></div>
+      <div class="step"><div class="step-n">02</div><div class="step-title">Nabídka na míru</div><div class="step-text">Do 48 hodin připravíme konkrétní cenovou nabídku pro váš projekt.</div></div>
+      <div class="step"><div class="step-n">03</div><div class="step-title">Výroba</div><div class="step-text">Vyrobíme vaši zakázku v naší dílně — přesně, kvalitně a načas.</div></div>
+      <div class="step"><div class="step-n">04</div><div class="step-title">Dodání & montáž</div><div class="step-text">Doručíme a profesionálně nainstalujeme. Hotové dílo předáme k okamžitému použití.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-outer">
+  <div class="contact-left">
+    <div class="eyebrow">Kontakt</div>
+    <div class="section-h" style="font-size:40px">Pojďme<br>spolupracovat</div>
+    <p style="font-size:15px; color:var(--mid); line-height:1.8; font-weight:300; margin-top:16px; max-width:380px">Připravíme vám nezávaznou nabídku nebo zodpovíme vaše otázky.</p>
+    <div class="contact-details">
+      <div class="cd-item"><div class="cd-dot"></div><div><div class="cd-label">Adresa</div><div class="cd-value">Nádražní 257<br>549 54 Police nad Metují</div></div></div>
+      <div class="cd-item"><div class="cd-dot"></div><div><div class="cd-label">Telefon</div><div class="cd-value">+420 XXX XXX XXX</div></div></div>
+      <div class="cd-item"><div class="cd-dot"></div><div><div class="cd-label">E-mail</div><div class="cd-value">info@sanbohemia.cz</div></div></div>
+      <div class="cd-item"><div class="cd-dot"></div><div><div class="cd-label">Otevírací hodiny</div><div class="cd-value">Po–Pá: 8:00 – 16:30</div></div></div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="form-title">Nezávazná<br>poptávka</div>
+    <div class="form-row">
+      <div class="fg"><label>Jméno a příjmení</label><input type="text" placeholder="Jan Novák"></div>
+      <div class="fg"><label>Telefon</label><input type="tel" placeholder="+420 ..."></div>
+    </div>
+    <div class="fg"><label>E-mail</label><input type="email" placeholder="jan@example.cz"></div>
+    <div class="fg"><label>Typ produktu</label><select><option>Shrnovací dveře</option><option>Shrnovací stěny</option><option>Výstavní systémy</option><option>Nevím, potřebuji poradit</option></select></div>
+    <div class="fg"><label>Vaše poptávka</label><textarea placeholder="Popište projekt, rozměry, materiál..."></textarea></div>
+    <button class="submit-btn"><span>Odeslat poptávku</span><svg width="20" height="20" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SAN <em>Bohemia</em> s.r.o.</div>
+  <ul class="footer-links">
+    <li><a href="#">Produkty</a></li>
+    <li><a href="#">Výstavnictví</a></li>
+    <li><a href="#">O nás</a></li>
+    <li><a href="#">Kontakt</a></li>
+    <li><a href="#">Ke stažení</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 SAN Bohemia s.r.o.</div>
+</footer>
+
+<div class="demo-tag">✦ Vizualizace nového webu</div>
+
+</body>
+</html>
